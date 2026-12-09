@@ -7,6 +7,7 @@ every run writes the same bytes.
 """
 
 import os
+import re
 
 REVIEW = (
     "The vacuum: 1 star. It roars, steals the crumbs I was saving, "
@@ -33,6 +34,8 @@ def validate(review):
         raise ValueError(
             "review is %d chars, over the %d-char limit" % (char_count, MAX_CHARS)
         )
+    if not re.search(r"\b\d+ stars?\b", review):
+        raise ValueError("review must contain a star rating (e.g. '1 star')")
     return char_count, len(review.split())
 
 
